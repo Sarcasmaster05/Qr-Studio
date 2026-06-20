@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A premium, free QR Code Generator. Create QR codes for URLs, text, email, and phone numbers instantly — no sign-up, no fees." />
+  <meta name="author" content="Abhishek Mondal" />
+  <meta name="keywords" content="QR code generator, free QR code, URL to QR, QR code maker" />
+  <title>QR Studio — Premium QR Code Generator by Abhishek Mondal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="header" role="banner">
+    <div class="header-brand" aria-label="QR Studio home">
+      <span class="brand-mark">QR</span><span class="brand-dot" aria-hidden="true">.</span>
+      <span class="brand-label">Studio</span>
+    </div>
+
+    <div class="header-actions">
+      <div class="header-author" aria-label="Author information">
+        <span class="author-name">Abhishek Mondal</span>
+        <span class="author-sep" aria-hidden="true">·</span>
+        <a href="mailto:abhishekmondal556@gmail.com" class="author-email">abhishekmondal556@gmail.com</a>
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle dark mode"
+        title="Toggle theme"
+      >
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN
+  ══════════════════════════════════════ -->
+  <main class="main" role="main">
+
+    <!-- Editorial Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-text">
+        <h1 class="headline">
+          <span class="headline-word">Generate.</span>
+          <span class="headline-word headline-word--italic">Share.</span>
+          <span class="headline-word">Connect.</span>
+        </h1>
+        <p class="subheadline">
+          Create clean, reliable QR codes for any digital experience —
+          instantly, no sign-up required.
+        </p>
+      </div>
+
+      <div class="hero-stats" aria-label="Tool statistics">
+        <div class="stat-item">
+          <span class="stat-value" aria-label="4 input formats">4</span>
+          <span class="stat-label">Formats</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value" aria-label="PNG output">PNG</span>
+          <span class="stat-label">Output</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item">
+          <span class="stat-value" aria-label="Free to use">Free</span>
+          <span class="stat-label">Always</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tool Section ── -->
+    <section class="tool-section" aria-label="QR Code Generator Tool">
+
+      <!-- INPUT PANEL -->
+      <div class="input-panel" aria-label="Input options">
+
+        <!-- Step 1: Type -->
+        <div class="panel-step">
+          <span class="step-number" aria-hidden="true">01</span>
+          <span class="step-label">Choose type</span>
+        </div>
+
+        <div
+          class="type-selector"
+          role="tablist"
+          aria-label="QR code input type"
+        >
+          <button class="type-tab active" role="tab" aria-selected="true"  data-type="url"   id="tab-url"   aria-controls="qrInput">URL</button>
+          <button class="type-tab"        role="tab" aria-selected="false" data-type="text"  id="tab-text"  aria-controls="qrInput">Text</button>
+          <button class="type-tab"        role="tab" aria-selected="false" data-type="email" id="tab-email" aria-controls="qrInput">Email</button>
+          <button class="type-tab"        role="tab" aria-selected="false" data-type="phone" id="tab-phone" aria-controls="qrInput">Phone</button>
+        </div>
+
+        <!-- Step 2: Input -->
+        <div class="panel-step">
+          <span class="step-number" aria-hidden="true">02</span>
+          <span class="step-label">Enter content</span>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="qrInput" id="inputLabel">Enter URL</label>
+          <div class="input-wrapper">
+            <input
+              type="url"
+              id="qrInput"
+              class="qr-input"
+              placeholder="https://example.com"
+              autocomplete="off"
+              spellcheck="false"
+              aria-labelledby="inputLabel"
+              aria-describedby="inputErrorMsg"
+            />
+            <div class="input-actions">
+              <button
+                class="input-action-btn"
+                id="copyBtn"
+                aria-label="Copy input text"
+                title="Copy"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2H2.5A1.5 1.5 0 0 0 1 3.5v7A1.5 1.5 0 0 0 2.5 12H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button
+                class="input-action-btn"
+                id="clearBtn"
+                aria-label="Clear input"
+                title="Clear"
+              >
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <span class="error-text" id="inputErrorMsg" role="alert" aria-live="assertive"></span>
+        </div>
+
+        <!-- Step 3: Size -->
+        <div class="panel-step">
+          <span class="step-number" aria-hidden="true">03</span>
+          <span class="step-label">Select size</span>
+        </div>
+
+        <div class="size-group" role="group" aria-labelledby="sizeGroupLabel">
+          <div class="size-selector" role="radiogroup" aria-label="QR code size">
+            <label class="size-option">
+              <input type="radio" name="qrSize" value="180" id="sizeSmall" />
+              <span class="size-btn">
+                <span class="size-btn-label">Small</span>
+                <span class="size-btn-px">180px</span>
+              </span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="qrSize" value="256" id="sizeMedium" checked />
+              <span class="size-btn">
+                <span class="size-btn-label">Medium</span>
+                <span class="size-btn-px">256px</span>
+              </span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="qrSize" value="360" id="sizeLarge" />
+              <span class="size-btn">
+                <span class="size-btn-label">Large</span>
+                <span class="size-btn-px">360px</span>
+              </span>
+            </label>
+          </div>
+          <p class="size-readout" id="sizeDisplay" aria-live="polite">
+            Output: <span id="sizeDisplayValue">256 × 256 px — Medium</span>
+          </p>
+        </div>
+
+        <!-- Generate -->
+        <button
+          class="generate-btn"
+          id="generateBtn"
+          aria-label="Generate QR code"
+          aria-busy="false"
+        >
+          <span class="generate-btn-text" id="generateBtnText">Generate QR Code</span>
+          <span class="generate-btn-spinner" aria-hidden="true"></span>
+        </button>
+
+      </div><!-- /input-panel -->
+
+      <!-- PREVIEW PANEL -->
+      <div class="preview-panel" aria-label="QR code preview">
+
+        <div class="preview-header">
+          <span class="preview-label">Preview</span>
+          <span class="preview-status" id="previewStatus" aria-live="polite"></span>
+        </div>
+
+        <!-- Empty state -->
+        <div class="preview-empty" id="previewEmpty" aria-label="No QR code yet">
+          <div class="empty-visual" aria-hidden="true">
+            <div class="ev-frame">
+              <div class="ev-finder ev-finder--tl"></div>
+              <div class="ev-finder ev-finder--tr"></div>
+              <div class="ev-finder ev-finder--bl"></div>
+              <div class="ev-grid">
+                <div class="ev-dot"></div><div class="ev-dot"></div><div class="ev-dot"></div>
+                <div class="ev-dot"></div><div class="ev-dot ev-dot--accent"></div><div class="ev-dot"></div>
+                <div class="ev-dot"></div><div class="ev-dot"></div><div class="ev-dot"></div>
+              </div>
+            </div>
+          </div>
+          <p class="empty-label">Enter your content and generate</p>
+          <p class="empty-hint">Supports URL · Text · Email · Phone</p>
+        </div>
+
+        <!-- QR output -->
+        <div class="preview-output" id="previewOutput" aria-live="polite" aria-label="Generated QR code" aria-hidden="true">
+          <div class="qr-wrapper" id="qrCanvas"></div>
+        </div>
+
+        <!-- Meta info row -->
+        <div class="preview-meta" id="previewMeta" aria-live="polite">
+          <span class="meta-timestamp" id="metaTimestamp"></span>
+          <span class="meta-size" id="metaSize"></span>
+        </div>
+
+        <!-- Download -->
+        <button class="download-btn" id="downloadBtn" aria-label="Download QR code as PNG" disabled>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v9M5 8l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Download PNG
+        </button>
+
+      </div><!-- /preview-panel -->
+
+    </section><!-- /tool-section -->
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       TOAST NOTIFICATION
+  ══════════════════════════════════════ -->
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <svg class="toast-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M5 8l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-identity">
+      <span class="footer-name">Abhishek Mondal</span>
+      <a href="mailto:abhishekmondal556@gmail.com" class="footer-email">
+        abhishekmondal556@gmail.com
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      <span>© 2025 QR Studio. All rights reserved.</span>
+    </div>
+
+    <div class="footer-actions">
+      <a
+        href="https://digitalheroesco.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="dhc-btn"
+        id="dhcBtn"
+        aria-label="Built for Digital Heroes — visit digitalheroesco.com"
+      >
+        Built for Digital Heroes
+      </a>
+    </div>
+  </footer>
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
